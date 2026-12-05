@@ -1,3 +1,6 @@
+import hashlib
+import hmac
+import os
 from exceptions.customExceptions import *
 def getNameAndSurname():
     while True:
@@ -17,7 +20,7 @@ def getPassword():
             return password
         except PasswordError as e:
             print(e)
-# print(getPassword())
+
 def getGmail():
     while True:
         try:
@@ -77,3 +80,15 @@ def getText():
             print("data bos ola bilmez")
             continue
         return value
+
+def hash_password(password):
+    salt = os.urandom(16)
+    key = hashlib.scrypt(password.encode(), salt=salt, n=2**14, r=8, p=1)
+    return salt.hex() + ":" + key.hex()
+
+def verify_password(password, password_hash):
+    salt_hex, key_hex = password_hash.split(":")
+    key = hashlib.scrypt(password.encode(), salt=bytes.fromhex(salt_hex),
+                         n=2**14, r=8, p=1)
+    return hmac.compare_digest(key.hex(), key_hex)
+

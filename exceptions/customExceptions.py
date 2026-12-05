@@ -24,7 +24,9 @@ class PasswordError(ValidationError):
             raise cls("Password bos ola bilmez")
         if len(password.strip()) < 8:
             raise cls("passwordda simvol sayi 7den yuxari olmalidir")
-
+        count = sum(1 for i in password if i.isupper())
+        if count < 1:
+            raise cls("passworda minimum 1 boyuk herf olmalidir")
 class GmailError(ValidationError):
     @classmethod
     def check(cls,gmail):
