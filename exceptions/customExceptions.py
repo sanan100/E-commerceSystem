@@ -37,3 +37,11 @@ class PasswordMismatchError(ValidationError):
             raise cls("password ve confirmPassword bos ola bilmez")
         if password.strip() != confirmPassword.strip():
             raise cls("confirmPassword emeliyyati ugurlu olmadi")
+
+class RoleError(ValidationError):
+    @classmethod
+    def check(cls,role):
+        if len(role.strip()) == 0:
+            raise cls("role bos ola bilmez")
+        if role.strip().lower() != "customer" and role.strip().lower() != "admin":
+            raise cls("roleu duzgun daxil edin")

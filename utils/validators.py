@@ -58,3 +58,21 @@ def getInt():
             print("data menfi ve sifir ola bilmez")
             continue
         return value
+
+def getRole():
+    while True:
+      try:
+        role = input("role daxil edin:")
+        RoleError.check(role)
+      except Exception as e:
+        print(e)
+        continue 
+      return role
+
+def getText():
+    while True:
+        value = input("data daxil edin:")
+        if len(value.strip()) == 0:
+            print("data bos ola bilmez")
+            continue
+        return value
