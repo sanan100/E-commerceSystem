@@ -1,4 +1,9 @@
-class ValidationError(Exception):
+class EcommerceError(Exception):
+    """Layihənin bütün xətalarinin əsas class-i"""
+
+
+
+class ValidationError(EcommerceError):
     def __init__(self, message):
         self.message = message
         super().__init__(f"{self.__class__.__name__}:{message}")
@@ -18,7 +23,7 @@ class PasswordError(ValidationError):
         if len(password.strip()) == 0:
             raise cls("Password bos ola bilmez")
         if len(password.strip()) < 8:
-            raise cls("Password's simvols are bigger than seven")
+            raise cls("passwordda simvol sayi 7den yuxari olmalidir")
 
 class GmailError(ValidationError):
     @classmethod
@@ -46,5 +51,6 @@ class RoleError(ValidationError):
         if role.strip().lower() != "customer" and role.strip().lower() != "admin":
             raise cls("roleu duzgun daxil edin")
         
+
 class DatabaseError(EcommerceError):
     "Json la isleyerken bas veren xetalar"

@@ -12,11 +12,12 @@ def getNameAndSurname():
 def getPassword():
     while True:
         try:
-            password = input("Password:")
+            password = input("Password:").strip()
             PasswordError.check(password)
-            return password.strip()
+            return password
         except PasswordError as e:
             print(e)
+# print(getPassword())
 def getGmail():
     while True:
         try:
@@ -29,9 +30,9 @@ def getGmail():
 def getConfirmPassword(password):
     while True:
         try:
-            confirmPassword = input("confirmPassword:")
+            confirmPassword = input("confirmPassword:").strip()
             PasswordMismatchError.check(password,confirmPassword)
-            return password.strip(),confirmPassword.strip()
+            return confirmPassword
         except PasswordMismatchError as e:
             print(e)
 
@@ -67,7 +68,7 @@ def getRole():
       except Exception as e:
         print(e)
         continue 
-      return role
+      return role.strip().lower()
 
 def getText():
     while True:
