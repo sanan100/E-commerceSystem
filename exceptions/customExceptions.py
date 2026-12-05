@@ -45,3 +45,6 @@ class RoleError(ValidationError):
             raise cls("role bos ola bilmez")
         if role.strip().lower() != "customer" and role.strip().lower() != "admin":
             raise cls("roleu duzgun daxil edin")
+        
+class DatabaseError(EcommerceError):
+    "Json la isleyerken bas veren xetalar"
