@@ -2,6 +2,8 @@ from utils.helpers import unikalID,createAt
 from exceptions.customExceptions import PasswordError, ValidationError
 from utils.validators import hash_password, verify_password
 class User:
+
+
     def __init__(self,name,surname,gmail,password,role = "customer", id=None, create_At=None,is_blocked=False):
         self.name = name
         self.surname = surname
@@ -11,6 +13,8 @@ class User:
         self.id = id or unikalID()
         self.create_At = create_At or createAt() 
         self.is_blocked = is_blocked
+
+        
     def getFullNAme(self):
         return f"NAME: {self.name} SURNAME: {self.surname}"
     
@@ -43,7 +47,7 @@ class User:
                 f"Yaradilib: {self.create_At}")
     
     def get_dashboard(self):
-        return f"Xoş gəldin, {self.getFullNAme()}"
+        return f"Xoş gəldiniz, {self.getFullNAme()}"
 
     @classmethod
     def from_dict(cls, data):
