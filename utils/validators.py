@@ -1,6 +1,6 @@
 import hashlib
 import hmac
-import os
+import secrets
 from exceptions.customExceptions import *
 def getNameAndSurname():
     while True:
@@ -43,11 +43,11 @@ def getPrice():
       while True:
         try:
             value = float(input("qiymet daxil edin:"))
-        except Exception:
-            print("zehmet olmasa kesr eded tipinde qiymet daxil edin")
+        except ValueError as e:
+            print(e,"zehmet olmasa kesr eded tipinde qiymet daxil edin")
             continue
-        if value < 0:
-            print("qiymet menfi ola bilmez")
+        if value <= 0:
+            print("qiymet menfi ve 0 ola bilmez")
             continue
         return value
 
@@ -55,11 +55,24 @@ def getInt():
       while True:
         try:
             value = int(input("data daxil edin:"))
-        except Exception:
-            print("zehmet olmasa tam eded tipinde qiymet daxil edin")
+        except ValueError as e :
+            print(e,"zehmet olmasa tam eded tipinde qiymet daxil edin")
             continue
         if value < 1:
             print("data menfi ve sifir ola bilmez")
+            continue
+        return value
+
+
+def getStock(): 
+      while True:
+        try:
+            value = int(input("data daxil edin:"))
+        except ValueError as e:
+            print(e,"zehmet olmasa tam eded tipinde qiymet daxil edin")
+            continue
+        if value < 0:
+            print("data menfi  ola bilmez")
             continue
         return value
 
@@ -79,10 +92,10 @@ def getText():
         if len(value.strip()) == 0:
             print("data bos ola bilmez")
             continue
-        return value
+        return value.strip()
 
 def hash_password(password):
-    salt = os.urandom(16)
+    salt = secrets.token_bytes(16)      
     key = hashlib.scrypt(password.encode(), salt=salt, n=2**14, r=8, p=1)
     return salt.hex() + ":" + key.hex()
 
