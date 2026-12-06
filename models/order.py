@@ -1,5 +1,5 @@
 from exceptions.customExceptions import ValidationError
-from models.order_item import OrderItem
+from models.orderitem import OrderItem
 from utils.helpers import unikalID, createAt
 
 
@@ -20,7 +20,7 @@ class Order:
                  id=None, orderDate=None, status="Pending"):
         self.id = id or unikalID()
         self.customerId = customerId
-        self.items = items                  # OrderItem obyektləri
+        self.items = items                 
         self.shippingAddress = shippingAddress
         self.orderDate = orderDate or createAt()
         self.status = status
