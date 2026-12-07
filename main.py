@@ -40,5 +40,4 @@ with gr.Blocks(theme=gr.themes.Soft(primary_hue="indigo"), title="E-Commerce") a
         gr.Button("Qeydiyyatdan keç", variant="primary").click(
             register, [r_name, r_surname, r_gmail, r_pass, r_conf], r_out)
 
-if __name__ == "__main__":
     demo.launch()
