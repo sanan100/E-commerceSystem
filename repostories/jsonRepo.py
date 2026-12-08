@@ -10,7 +10,7 @@ class JsonRepository:
 
     def read(self):
         if not os.path.exists(self.path):
-            self.write([])                    # fayl yoxdursa yaradılır
+            self.write([])                   
             return []
         try:
             with open(self.path, "r", encoding="utf-8") as f:
