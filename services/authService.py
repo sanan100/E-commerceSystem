@@ -5,7 +5,7 @@ from models.admin import Admin
 from models.customer import Customer
 from utils.validators import hash_password, verify_password
 
-# email tapılmayanda da scrypt işlətmək üçün (cavab müddəti eyni qalsın)
+
 _DUMMY_HASH = hash_password("dummy-password")
 
 
@@ -48,7 +48,7 @@ class AuthService:
     def login(self, gmail, password):
         data = self.find_by_gmail(gmail)
         if data is None:
-            verify_password(password, _DUMMY_HASH)   # vaxt fərqini gizlədir
+            verify_password(password, _DUMMY_HASH)   
             raise ValidationError("Email və ya parol səhvdir")
         user = self.to_user(data)
         if not user.check_password(password):

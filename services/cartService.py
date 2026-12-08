@@ -106,7 +106,7 @@ class CartService:
         self._save(cart)
         return cart
 
-    # ---------- 7.5 Clear Cart ----------
+
     def clearCart(self, customer):
         cart = self._load(customer)
         cart.clear()

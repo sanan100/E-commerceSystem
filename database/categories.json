@@ -1,0 +1,32 @@
+[
+    {
+        "id": "749957b7",
+        "name": "Electronics",
+        "description": "Electronics",
+        "is_active": true
+    },
+    {
+        "id": "77ca451e",
+        "name": "Clothing",
+        "description": "Clothing",
+        "is_active": true
+    },
+    {
+        "id": "565667a9",
+        "name": "Books",
+        "description": "Books",
+        "is_active": true
+    },
+    {
+        "id": "28a28582",
+        "name": "Home & Kitchen",
+        "description": "Home & Kitchen",
+        "is_active": true
+    },
+    {
+        "id": "88e8c53a",
+        "name": "Accessories",
+        "description": "Accessories",
+        "is_active": true
+    }
+]

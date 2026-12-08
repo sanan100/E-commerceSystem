@@ -1,0 +1,167 @@
+[
+    {
+        "id": "4c3b4be0",
+        "name": "Laptop",
+        "description": "Laptop product",
+        "price": 1500,
+        "stock": 10,
+        "categoryId": "749957b7",
+        "create_At": "2026-12-08T22:04:34.896101",
+        "updatedAt": "2026-12-08T22:04:34.896101",
+        "is_active": true
+    },
+    {
+        "id": "1907753e",
+        "name": "Smartphone",
+        "description": "Smartphone product",
+        "price": 900,
+        "stock": 25,
+        "categoryId": "749957b7",
+        "create_At": "2026-12-08T22:04:34.896747",
+        "updatedAt": "2026-12-08T22:04:34.896747",
+        "is_active": true
+    },
+    {
+        "id": "f3c4ace6",
+        "name": "Headphones",
+        "description": "Headphones product",
+        "price": 120,
+        "stock": 40,
+        "categoryId": "749957b7",
+        "create_At": "2026-12-08T22:04:34.897153",
+        "updatedAt": "2026-12-08T22:04:34.897153",
+        "is_active": true
+    },
+    {
+        "id": "f639e6a8",
+        "name": "T-Shirt",
+        "description": "T-Shirt product",
+        "price": 25,
+        "stock": 100,
+        "categoryId": "77ca451e",
+        "create_At": "2026-12-08T22:04:34.897897",
+        "updatedAt": "2026-12-08T22:04:34.897897",
+        "is_active": true
+    },
+    {
+        "id": "192c2c54",
+        "name": "Jeans",
+        "description": "Jeans product",
+        "price": 60,
+        "stock": 50,
+        "categoryId": "77ca451e",
+        "create_At": "2026-12-08T22:04:34.898512",
+        "updatedAt": "2026-12-08T22:04:34.898512",
+        "is_active": true
+    },
+    {
+        "id": "40c8dc63",
+        "name": "Jacket",
+        "description": "Jacket product",
+        "price": 140,
+        "stock": 20,
+        "categoryId": "77ca451e",
+        "create_At": "2026-12-08T22:04:34.899157",
+        "updatedAt": "2026-12-08T22:04:34.899157",
+        "is_active": true
+    },
+    {
+        "id": "b1fdded4",
+        "name": "Python Basics",
+        "description": "Python Basics product",
+        "price": 30,
+        "stock": 60,
+        "categoryId": "565667a9",
+        "create_At": "2026-12-08T22:04:34.900012",
+        "updatedAt": "2026-12-08T22:04:34.900012",
+        "is_active": true
+    },
+    {
+        "id": "81f3d110",
+        "name": "Clean Code",
+        "description": "Clean Code product",
+        "price": 45,
+        "stock": 30,
+        "categoryId": "565667a9",
+        "create_At": "2026-12-08T22:04:34.900462",
+        "updatedAt": "2026-12-08T22:04:34.900462",
+        "is_active": true
+    },
+    {
+        "id": "d8edf088",
+        "name": "Algorithms",
+        "description": "Algorithms product",
+        "price": 55,
+        "stock": 25,
+        "categoryId": "565667a9",
+        "create_At": "2026-12-08T22:04:34.900918",
+        "updatedAt": "2026-12-08T22:04:34.900918",
+        "is_active": true
+    },
+    {
+        "id": "850b80fe",
+        "name": "Coffee Maker",
+        "description": "Coffee Maker product",
+        "price": 80,
+        "stock": 15,
+        "categoryId": "28a28582",
+        "create_At": "2026-12-08T22:04:34.901727",
+        "updatedAt": "2026-12-08T22:04:34.901727",
+        "is_active": true
+    },
+    {
+        "id": "ac19dfbe",
+        "name": "Blender",
+        "description": "Blender product",
+        "price": 65,
+        "stock": 20,
+        "categoryId": "28a28582",
+        "create_At": "2026-12-08T22:04:34.902198",
+        "updatedAt": "2026-12-08T22:04:34.902198",
+        "is_active": true
+    },
+    {
+        "id": "62f501e7",
+        "name": "Cookware Set",
+        "description": "Cookware Set product",
+        "price": 150,
+        "stock": 12,
+        "categoryId": "28a28582",
+        "create_At": "2026-12-08T22:04:34.902659",
+        "updatedAt": "2026-12-08T22:04:34.902659",
+        "is_active": true
+    },
+    {
+        "id": "c1322752",
+        "name": "Wireless Mouse",
+        "description": "Wireless Mouse product",
+        "price": 30,
+        "stock": 50,
+        "categoryId": "88e8c53a",
+        "create_At": "2026-12-08T22:04:34.904046",
+        "updatedAt": "2026-12-08T22:04:34.904046",
+        "is_active": true
+    },
+    {
+        "id": "63804781",
+        "name": "Backpack",
+        "description": "Backpack product",
+        "price": 70,
+        "stock": 35,
+        "categoryId": "88e8c53a",
+        "create_At": "2026-12-08T22:04:34.904800",
+        "updatedAt": "2026-12-08T22:04:34.904800",
+        "is_active": true
+    },
+    {
+        "id": "49bed64d",
+        "name": "Watch",
+        "description": "Watch product",
+        "price": 200,
+        "stock": 10,
+        "categoryId": "88e8c53a",
+        "create_At": "2026-12-08T22:04:34.905701",
+        "updatedAt": "2026-12-08T22:04:34.905701",
+        "is_active": true
+    }
+]

@@ -56,3 +56,4 @@ class RoleError(ValidationError):
 
 class DatabaseError(EcommerceError):
     "Json la isleyerken bas veren xetalar"
+
