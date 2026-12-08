@@ -1,178 +1,110 @@
-
 from exceptions.customExceptions import ValidationError
 from models.order import Order
 from models.orderitem import OrderItem
 from models.product import Product
- 
- 
+
+
 class OrderService:
-    """Checkout, customer sifarişləri və admin sifariş idarəetməsi (bölmə 5.3, 8).
- 
-    order_repo   -> orders.json
-    product_repo -> products.json
-    cart_service -> CartService (səbəti oxumaq və boşaltmaq üçün)
-    user_repo    -> users.json (admin siyahisinda Customer Name üçün, məcburi deyil)
-    """
- 
+
     def __init__(self, order_repo, product_repo, cart_service, user_repo=None):
         self.order_repo = order_repo
         self.product_repo = product_repo
         self.cart_service = cart_service
         self.user_repo = user_repo
- 
-    
-    def _load_order(self, orderId):
+
+    def _get(self, orderId):
         data = self.order_repo.get_by_id(orderId)
         if data is None:
             raise ValidationError("Sifariş tapilmadi")
         return Order.from_dict(data)
- 
-    def _save_order(self, order):
-        self.order_repo.update(order.id, order.to_dict())
- 
-    @staticmethod
-    def _check_status(status):
-        if status not in Order.STATUSES:
-            raise ValidationError("Belə status yoxdur")
- 
-    def _restore_stock(self, order):
-        """Ləğv olunan sifarişin stokunu geri qaytarir."""
+
+    def _changeStock(self, product, quantity):
+        """quantity > 0 azaldir, quantity < 0 geri artirir."""
+        if quantity > 0:
+            product.reduceStock(quantity)
+        else:
+            product.increaseStock(-quantity)
+        product.markUpdated()
+        self.product_repo.update(product.id, product.to_dict())
+
+    def _restoreStock(self, order):
         for item in order.items:
             data = self.product_repo.get_by_id(item.productId)
-            if data is None:            # məhsul sonradan silinibsə keçilir
-                continue
-            product = Product.from_dict(data)
-            product.increaseStock(item.quantity)
-            product.markUpdated()
-            self.product_repo.update(product.id, product.to_dict())
- 
+            if data:                    # məhsul silinibsə keçilir
+                self._changeStock(Product.from_dict(data), -item.quantity)
+
     
-    def _buildOrder(self, customer, shippingAddress):
-        """Səbəti yoxlayir (boş, aktiv, stok) və hələ yazilmamiş Order qaytarir."""
-        shippingAddress = (shippingAddress or "").strip()
-        if not shippingAddress:
+    def previewCheckout(self, customer, shippingAddress):
+        """Səbəti yoxlayir (boş, aktiv, stok) və yazmadan Order qaytarir."""
+        if not (shippingAddress or "").strip():
             raise ValidationError("Çatdirilma ünvani boş ola bilməz")
         cart = self.cart_service.getCart(customer)
         if not cart.items:
             raise ValidationError("Səbət boşdur")
- 
-        items, products = [], []
-        for cartItem in cart.items:
-            data = self.product_repo.get_by_id(cartItem.productId)
-            if data is None:
-                raise ValidationError(
-                    f"'{cartItem.productName}' məhsulu artiq mövcud deyil")
-            product = Product.from_dict(data)
-            if not product.is_active:
-                raise ValidationError(
-                    f"'{product.name}' məhsulu artiq aktiv deyil")
-            if cartItem.quantity > product.getStock():
-                raise ValidationError(
-                    f"'{product.name}' üçün stok kifayət deyil "
-                    f"(stok: {product.getStock()}, səbətdə: {cartItem.quantity})")
+        items = []
+        for ci in cart.items:
+            data = self.product_repo.get_by_id(ci.productId)
+            if data is None or not data["is_active"]:
+                raise ValidationError(f"'{ci.productName}' məhsulu artiq mövcud deyil")
+            if ci.quantity > data["stock"]:
+                raise ValidationError(f"'{ci.productName}' üçün stok kifayət deyil")
             # snapshot: ad və qiymət sifariş anındakı məhsuldan götürülür
-            items.append(OrderItem(product.id, product.name,
-                                   product.getPrice(), cartItem.quantity))
-            products.append(product)
-        return Order(customer.id, items, shippingAddress), products
- 
-    def previewCheckout(self, customer, shippingAddress):
-        """Təsdiqdən əvvəl göstərmək üçün: heç nə yazmir, yalniz yoxlayir."""
-        order, _ = self._buildOrder(customer, shippingAddress)
-        return order
- 
+            items.append(OrderItem(data["id"], data["name"], data["price"], ci.quantity))
+        return Order(customer.id, items, shippingAddress.strip())
+
     def checkout(self, customer, shippingAddress):
-        order, products = self._buildOrder(customer, shippingAddress)
-        
-        oldStocks = {}
-        try:
-            for product, item in zip(products, order.items):
-                oldStocks[product.id] = product.getStock()
-                product.reduceStock(item.quantity)
-                product.markUpdated()
-                self.product_repo.update(product.id, product.to_dict())
-            self.order_repo.add(order.to_dict())
-        except Exception:
-            self._rollback_stock(products, oldStocks)
-            raise
+        order = self.previewCheckout(customer, shippingAddress)
+        for item in order.items:    
+            product = Product.from_dict(self.product_repo.get_by_id(item.productId))
+            self._changeStock(product, item.quantity)
+        self.order_repo.add(order.to_dict())
         self.cart_service.clearCart(customer)
         return order
- 
-    def _rollback_stock(self, products, oldStocks):
-        for product in products:
-            if product.id in oldStocks:
-                product.setStock(oldStocks[product.id])
-                self.product_repo.update(product.id, product.to_dict())
- 
-    
+
     def getMyOrders(self, customer):
-        return [Order.from_dict(d) for d in self.order_repo.get_all()
-                if d["customerId"] == customer.id]
- 
+        return [o for o in self.getAllOrders() if o.customerId == customer.id]
+
     def getMyOrder(self, customer, orderId):
-        """Başqasinin sifarişi də 'tapilmadi' kimi görünür."""
-        order = self._load_order(orderId)
-        if order.customerId != customer.id:
+        order = self._get(orderId)
+        if order.customerId != customer.id:     
             raise ValidationError("Sifariş tapilmadi")
         return order
- 
+
     def filterMyOrdersByStatus(self, customer, status):
-        self._check_status(status)
         return [o for o in self.getMyOrders(customer) if o.status == status]
- 
+
     def cancelOrder(self, customer, orderId):
         order = self.getMyOrder(customer, orderId)
-        if order.status == "Cancelled":
-            raise ValidationError("Sifariş artiq ləğv edilib")
         if not order.canCustomerCancel():
-            raise ValidationError(
-                f"{order.status} statusunda olan sifariş ləğv edilə bilməz")
-        order.changeStatus("Cancelled")
-        self._restore_stock(order)
-        self._save_order(order)
-        return order
- 
-    
+            raise ValidationError(f"{order.status} statusunda olan sifariş ləğv edilə bilməz")
+        return self.updateStatus(orderId, "Cancelled")
+
     def getAllOrders(self):
         return [Order.from_dict(d) for d in self.order_repo.get_all()]
- 
+
     def get_all_orders(self, admin=None):
         """Admin.manage_orders() bu adla çağirir."""
         return self.getAllOrders()
- 
+
     def getOrderById(self, orderId):
-        return self._load_order(orderId)
- 
+        return self._get(orderId)
+
     def filterOrdersByStatus(self, status):
-        self._check_status(status)
         return [o for o in self.getAllOrders() if o.status == status]
- 
-    def getCustomerOrders(self, customerId):
-        return [o for o in self.getAllOrders() if o.customerId == customerId]
- 
+
     def updateStatus(self, orderId, newStatus):
-        order = self._load_order(orderId)
-        order.changeStatus(newStatus)   
+        order = self._get(orderId)
+        order.changeStatus(newStatus)  
         if newStatus == "Cancelled":    
-            self._restore_stock(order)
-        self._save_order(order)
+            self._restoreStock(order)
+        self.order_repo.update(order.id, order.to_dict())
         return order
- 
-    
-    def _customerName(self, customerId):
-        if self.user_repo is None:
-            return customerId
-        data = self.user_repo.get_by_id(customerId)
-        return f"{data['name']} {data['surname']}" if data else customerId
- 
+
     def formatOrder(self, order):
-        line = "=" * 32
-        parts = [line, f"Order ID: {order.id}",
-                 f"Customer: {self._customerName(order.customerId)} ({order.customerId})",
-                 f"Date: {order.orderDate}", f"Status: {order.status}",
-                 f"Address: {order.shippingAddress}", "-" * 32]
-        for item in order.items:
-            parts.append(f"{item.productName}  {item.unitPrice} AZN x {item.quantity}"
-                         f" = {item.getSubtotal()} AZN")
-        parts += ["-" * 32, f"Total: {order.totalPrice} AZN", line]
-        return "\n".join(parts)
+        user = self.user_repo.get_by_id(order.customerId) if self.user_repo else None
+        name = f"{user['name']} {user['surname']}" if user else order.customerId
+        lines = [f"Order ID: {order.id}", f"Customer: {name}", f"Date: {order.orderDate}",
+                 f"Status: {order.status}", f"Address: {order.shippingAddress}"]
+        lines += [f"{i.productName}  {i.unitPrice} x {i.quantity} = {i.getSubtotal()} AZN"
+                  for i in order.items]
+        return "\n".join(lines + [f"Total: {order.totalPrice} AZN"])
