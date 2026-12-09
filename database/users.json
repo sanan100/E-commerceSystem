@@ -1,0 +1,32 @@
+[
+    {
+        "name": "dssfrh",
+        "surname": "hrteaj",
+        "gmail": "senan44@gmail.com",
+        "password": "3c22add673b7938b09b80221e0721036:640777ccf2c35fb6019f53da421d324bf6207fef1df384402702544c850153950238b42d64cc86ad455a73a9228368ff16fa1c444b88a4c0b59a6300a37df54d",
+        "role": "customer",
+        "id": "df55a6e2",
+        "create_At": "2026-12-10T01:28:18.604641",
+        "is_blocked": false
+    },
+    {
+        "name": "kamal",
+        "surname": "dSAFG",
+        "gmail": "kamal44@gmail.com",
+        "password": "50ae50f8851a8d9d1f9d9975e25b8ef6:34f9f82d910bbab58d3bb3fbd079e96fa921e9079e08e3bc3a475a2e771d6285ec671120c01192e8e8c5db90146ad5c491e481b8268db660e865bf9fb56818ef",
+        "role": "admin",
+        "id": "52f5e0a8",
+        "create_At": "2026-12-10T01:51:33.891165",
+        "is_blocked": false
+    },
+    {
+        "name": "dafbFR",
+        "surname": "grhtejna",
+        "gmail": "htejaym@gmail.com",
+        "password": "320353086b0d780b67c827dfb5ebf388:34c2949fc2b1ca1f428e41bfb51c0cb9923d0630de71ca6a289e2ac13f7861bc463af0349b1e700db14d6fd1b79b7a7020b951d0967102c1c10b2d2464577cf9",
+        "role": "customer",
+        "id": "28d6f263",
+        "create_At": "2026-12-10T01:59:35.468525",
+        "is_blocked": false
+    }
+]

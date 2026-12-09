@@ -36,8 +36,8 @@ class OrderService:
     
     def previewCheckout(self, customer, shippingAddress):
         """Səbəti yoxlayir (boş, aktiv, stok) və yazmadan Order qaytarir."""
-        if not (shippingAddress or "").strip():
-            raise ValidationError("Çatdirilma ünvani boş ola bilməz")
+        if len((shippingAddress or "").strip()) < 10:
+            raise ValidationError("Çatdirilma ünvani minimum 10 simvol olmalidir")
         cart = self.cart_service.getCart(customer)
         if not cart.items:
             raise ValidationError("Səbət boşdur")
@@ -82,9 +82,9 @@ class OrderService:
     def getAllOrders(self):
         return [Order.from_dict(d) for d in self.order_repo.get_all()]
 
-    def get_all_orders(self, admin=None):
-        """Admin.manage_orders() bu adla çağirir."""
-        return self.getAllOrders()
+    def get_all_orders(self, admin=None, status=None):
+        """Admin.manage_orders() və UI bu adla çağirir."""
+        return self.filterOrdersByStatus(status) if status else self.getAllOrders()
 
     def getOrderById(self, orderId):
         return self._get(orderId)
@@ -108,3 +108,9 @@ class OrderService:
         lines += [f"{i.productName}  {i.unitPrice} x {i.quantity} = {i.getSubtotal()} AZN"
                   for i in order.items]
         return "\n".join(lines + [f"Total: {order.totalPrice} AZN"])
+
+    def cancel_order(self, customer, orderId):
+        return self.cancelOrder(customer, orderId)
+
+    def update_status(self, admin, orderId, newStatus):
+        return self.updateStatus(orderId, newStatus)

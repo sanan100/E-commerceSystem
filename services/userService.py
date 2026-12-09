@@ -1,5 +1,7 @@
-
-from exceptions.customExceptions import ValidationError, NameAndSurnameError
+from exceptions.customExceptions import (ValidationError, NameAndSurnameError,
+                                         PasswordMismatchError)
+from models.admin import Admin
+from utils.validators import hash_password
 from models.customer import Customer
 from models.order import Order
  
@@ -7,9 +9,10 @@ from models.order import Order
 class UserService:
     
  
-    def __init__(self, user_repo, order_repo=None):
+    def __init__(self, user_repo, order_repo=None, auth_service=None):
         self.user_repo = user_repo
         self.order_repo = order_repo
+        self.auth_service = auth_service
  
     
     def _customers(self):
@@ -72,4 +75,48 @@ class UserService:
     def changePassword(self, customer, oldPassword, newPassword):
         customer.change_password(oldPassword, newPassword)  
         self._save(customer)
- 
+
+    
+    def search_customers(self, admin, keyword):
+        keyword = (keyword or "").strip().lower()
+        if not keyword:
+            raise ValidationError("Axtariş sözü boş ola bilməz")
+        return [c for c in self._customers()
+                if keyword in c.name.lower() or keyword in c.surname.lower()
+                or keyword in c.gmail.lower()]
+
+    def block_user(self, admin, customerId):
+        return self.blockCustomer(customerId)
+
+    def unblock_user(self, admin, customerId):
+        return self.unblockCustomer(customerId)
+
+    def get_profile(self, user):
+        return user.get_profile()
+
+    def update_profile(self, user, name, surname):
+        NameAndSurnameError.check(name, surname)
+        user.name, user.surname = name.strip(), surname.strip()
+        self._save(user)
+        return user
+
+    def change_password(self, user, oldPassword, newPassword, confirmPassword=None):
+        if confirmPassword is not None:
+            PasswordMismatchError.check(newPassword, confirmPassword)
+        user.change_password(oldPassword, newPassword)
+        self._save(user)
+
+    def add_admin(self, admin, name, surname, gmail, password):
+        """Mövcud admin yeni admin əlavə edir (auth.create_admin yalniz ilk admin üçündür)."""
+        if getattr(admin, "role", None) != "admin":
+            raise ValidationError("Yalniz admin yeni admin əlavə edə bilər")
+        if self.auth_service is None:
+            raise ValidationError("AuthService qoşulmayib")
+        a = self.auth_service
+        gmail = a.normalize_gmail(gmail)
+        a._validate(name, surname, gmail, password)
+        if a.find_by_gmail(gmail):
+            raise ValidationError("Bu email artiq qeydiyyatdan keçib")
+        new = Admin(name.strip(), surname.strip(), gmail, hash_password(password))
+        self.user_repo.add(new.to_dict())
+        return new

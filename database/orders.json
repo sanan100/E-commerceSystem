@@ -1,1 +1,26 @@
-[]
+[
+    {
+        "id": "d9e54359",
+        "customerId": "28d6f263",
+        "items": [
+            {
+                "productId": "40c8dc63",
+                "productName": "Jacket",
+                "unitPrice": 140,
+                "quantity": 20,
+                "subtotal": 2800
+            },
+            {
+                "productId": "f639e6a8",
+                "productName": "T-Shirt",
+                "unitPrice": 25,
+                "quantity": 24,
+                "subtotal": 600
+            }
+        ],
+        "totalPrice": 3400,
+        "shippingAddress": "dsAEFGRhteaj",
+        "orderDate": "2026-12-10T02:02:13.615908",
+        "status": "Pending"
+    }
+]

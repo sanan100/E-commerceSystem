@@ -112,3 +112,17 @@ class CartService:
         cart.clear()
         self._save(cart)
         return cart
+
+    def getCartWarnings(self, customer):
+        """Səbəti dəyişmədən problemləri (silinib/deaktiv/stok azalib) qaytarir."""
+        cart = self._load(customer)
+        warnings = []
+        for item in cart.items:
+            data = self.product_repo.get_by_id(item.productId)
+            if data is None or not data.get("is_active", True):
+                warnings.append(f"'{item.productName}' artiq mövcud deyil")
+            elif item.quantity > data["stock"]:
+                warnings.append(f"'{item.productName}' üçün stok azalib (qalib: {data['stock']})")
+            elif item.price != data["price"]:
+                warnings.append(f"'{item.productName}' qiyməti dəyişib ({item.price} → {data['price']} AZN)")
+        return cart, warnings

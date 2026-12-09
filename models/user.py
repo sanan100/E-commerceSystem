@@ -2,8 +2,6 @@ from utils.helpers import unikalID,createAt
 from exceptions.customExceptions import PasswordError, ValidationError
 from utils.validators import hash_password, verify_password
 class User:
-
-
     def __init__(self,name,surname,gmail,password,role = "customer", id=None, create_At=None,is_blocked=False):
         self.name = name
         self.surname = surname

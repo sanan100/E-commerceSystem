@@ -135,3 +135,35 @@ class ProductService:
         return (f"ID: {p.id}\nName: {p.name}\nDescription: {p.description}\n"
                 f"Price: {p.getPrice()} AZN\nStock: {p.getStockStatus()}\n"
                 f"Category: {self._categoryName(p.categoryId)}")
+
+    def activateProduct(self, productId):
+        product = self._get(productId)
+        if product.is_active:
+            raise ValidationError("Məhsul artiq aktivdir")
+        product.is_active = True
+        product.markUpdated()
+        self.product_repo.update(product.id, product.to_dict())
+        return product
+
+    def getLowStock(self, threshold=5):
+        return [p for p in self._all() if p.getStock() <= threshold]
+
+    def activate_product(self, admin, product_id):
+        return self.activateProduct(product_id)
+
+    def get_all_products(self, admin=None):
+        return self.getAllProducts()
+
+    def get_low_stock(self, admin=None, threshold=5):
+        return self.getLowStock(threshold)
+
+    def deactivateProduct(self, productId):
+        product = self._get(productId)
+        if not product.is_active:
+            raise ValidationError("Məhsul artiq deaktivdir")
+        product.deactivate()
+        self.product_repo.update(product.id, product.to_dict())
+        return product
+
+    def deactivate_product(self, admin, product_id):
+        return self.deactivateProduct(product_id)

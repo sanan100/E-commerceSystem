@@ -28,5 +28,11 @@
         "name": "Accessories",
         "description": "Accessories",
         "is_active": true
+    },
+    {
+        "id": "bcf0d6f2",
+        "name": "dsfeg",
+        "description": "egrhB",
+        "is_active": true
     }
 ]

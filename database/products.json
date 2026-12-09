@@ -29,18 +29,18 @@
         "stock": 40,
         "categoryId": "749957b7",
         "create_At": "2026-12-08T22:04:34.897153",
-        "updatedAt": "2026-12-08T22:04:34.897153",
-        "is_active": true
+        "updatedAt": "2026-12-10T01:54:27.119068",
+        "is_active": false
     },
     {
         "id": "f639e6a8",
         "name": "T-Shirt",
         "description": "T-Shirt product",
         "price": 25,
-        "stock": 100,
+        "stock": 76,
         "categoryId": "77ca451e",
         "create_At": "2026-12-08T22:04:34.897897",
-        "updatedAt": "2026-12-08T22:04:34.897897",
+        "updatedAt": "2026-12-10T02:02:13.617708",
         "is_active": true
     },
     {
@@ -59,10 +59,10 @@
         "name": "Jacket",
         "description": "Jacket product",
         "price": 140,
-        "stock": 20,
+        "stock": 0,
         "categoryId": "77ca451e",
         "create_At": "2026-12-08T22:04:34.899157",
-        "updatedAt": "2026-12-08T22:04:34.899157",
+        "updatedAt": "2026-12-10T02:02:13.616203",
         "is_active": true
     },
     {
@@ -124,11 +124,11 @@
         "id": "62f501e7",
         "name": "Cookware Set",
         "description": "Cookware Set product",
-        "price": 150,
+        "price": 12222,
         "stock": 12,
         "categoryId": "28a28582",
         "create_At": "2026-12-08T22:04:34.902659",
-        "updatedAt": "2026-12-08T22:04:34.902659",
+        "updatedAt": "2026-12-10T01:57:49.208042",
         "is_active": true
     },
     {

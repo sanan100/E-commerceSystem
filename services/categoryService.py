@@ -74,6 +74,8 @@ class CategoryService:
 
     def deactivateCategory(self, categoryId):
         category = self._get(categoryId)
+        if not category.is_active:
+            raise ValidationError("Kateqoriya artiq deaktivdir")
         if self._hasProducts(categoryId):
             raise ValidationError(
                 "Kateqoriyaya aid məhsullar var, deaktiv edilə bilməz")
@@ -94,3 +96,30 @@ class CategoryService:
         if not category.is_active:
             raise ValidationError("Kateqoriya aktiv deyil")
         return category
+
+    def activateCategory(self, categoryId):
+        category = self._get(categoryId)
+        if category.is_active:
+            raise ValidationError("Kateqoriya artiq aktivdir")
+        category.is_active = True
+        self.category_repo.update(category.id, category.to_dict())
+        return category
+
+    
+    def add_category(self, admin, name, description):
+        return self.addCategory(name, description)
+
+    def get_all_categories(self, admin=None):
+        return self.getAllCategories()
+
+    def get_active_categories(self):
+        return self.getAllCategories(onlyActive=True)
+
+    def update_category(self, admin, categoryId, name, description):
+        return self.updateCategory(categoryId, name, description)
+
+    def deactivate_category(self, admin, categoryId):
+        return self.deactivateCategory(categoryId)
+
+    def activate_category(self, admin, categoryId):
+        return self.activateCategory(categoryId)
