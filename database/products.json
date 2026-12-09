@@ -37,10 +37,10 @@
         "name": "T-Shirt",
         "description": "T-Shirt product",
         "price": 25,
-        "stock": 76,
+        "stock": 100,
         "categoryId": "77ca451e",
         "create_At": "2026-12-08T22:04:34.897897",
-        "updatedAt": "2026-12-10T02:02:13.617708",
+        "updatedAt": "2026-12-10T02:39:44.277410",
         "is_active": true
     },
     {
@@ -59,10 +59,10 @@
         "name": "Jacket",
         "description": "Jacket product",
         "price": 140,
-        "stock": 0,
+        "stock": 20,
         "categoryId": "77ca451e",
         "create_At": "2026-12-08T22:04:34.899157",
-        "updatedAt": "2026-12-10T02:02:13.616203",
+        "updatedAt": "2026-12-10T02:39:44.274629",
         "is_active": true
     },
     {

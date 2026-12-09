@@ -30,7 +30,7 @@ class OrderService:
     def _restoreStock(self, order):
         for item in order.items:
             data = self.product_repo.get_by_id(item.productId)
-            if data:                    # məhsul silinibsə keçilir
+            if data:                    
                 self._changeStock(Product.from_dict(data), -item.quantity)
 
     
@@ -48,7 +48,7 @@ class OrderService:
                 raise ValidationError(f"'{ci.productName}' məhsulu artiq mövcud deyil")
             if ci.quantity > data["stock"]:
                 raise ValidationError(f"'{ci.productName}' üçün stok kifayət deyil")
-            # snapshot: ad və qiymət sifariş anındakı məhsuldan götürülür
+            
             items.append(OrderItem(data["id"], data["name"], data["price"], ci.quantity))
         return Order(customer.id, items, shippingAddress.strip())
 
